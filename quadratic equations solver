@@ -1,0 +1,31 @@
+from math import sqrt
+print()
+print('Введите свои числа вместо a, b, c:', 'ax^2 + bx + c = 0', sep='\n')
+print()
+a = float(input('a = '))
+b = float(input('b = '))
+c = float(input('c = '))
+print()
+
+d = pow(b, 2) - 4 * a * c
+if d < 0:
+    print('Нет корней')
+if d == 0:
+    x1 = (-b) / (2 * a)
+    if (x1 - int(x1)) != 0:
+        print(f'x = {x1}')
+    else:
+        print(f'x = {int(x1)}')
+if d > 0:
+    x1 = (-b - sqrt(d)) / (2 * a)
+    x2 = (-b + sqrt(d)) / (2 * a)
+    if (x1 - int(x1)) != 0:
+        x1 = x1
+    else:
+        x1 = int(x1)
+    if (x2 - int(x2)) != 0:
+        x2 = x2
+    else:
+        x2 = int(x2)
+    print(f"x1 = {min(x1, x2)}")
+    print(f"x2 = {max(x1, x2)}")
